@@ -12,7 +12,9 @@ export const references={computer:[1,8],screen:[2,9],functioning:[3,8],animal:[8
 export const records=[report,'I clicked the mouse to open the file.','The wireless mouse needs a new battery.','The mouse beside the cage stopped eating.','The small mouse nibbled a seed.','The mouse ran into its nest.'];
 export const roomNames=['Token Town','Vector Vault','Embedding Explorer','Attention Arena','Next-Word Nexus','Training Library','Reflection Room'];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-function deal(){const order=shuffle(tokens.map((_,i)=>i)),prefilled=order.slice(tokens.length/2);return {order,student:order.slice(0,tokens.length/2),prefilled,board:tokens.map((_,i)=>prefilled.includes(i)?i:null),revealed:[],hints:3,failed:false};}
+export const playableTokenWords=['key','board','be','side','mouse','.'];
+function deal(){const student=shuffle(playableTokenWords.map(word=>tokens.indexOf(word))),prefilled=tokens.map((_,i)=>i).filter(id=>!student.includes(id));return {layout:'fixed-evidence-pieces-v1',order:[...student,...shuffle([...prefilled])],student,prefilled,board:tokens.map((_,i)=>prefilled.includes(i)?i:null),revealed:[],hints:3,failed:false};}
+
 export function fresh(){return {version:4,page:'title',current:0,complete:[],navigationHistory:[],entrySeen:[],dismissed:[],evidence:{},token:deal(),vector:{order:shuffle([0,1,2,3,4,5]),slots:[null,null,null],locked:[]},map:{placed:[],selected:null,location:null,inspect:null},attention:{points:[0,0,0],interpretation:null},prediction:[],training:{order:shuffle(records.map((_,i)=>i)),sorted:[]},reflection:{choice:null,reason:''},feedback:''};}
 export function isOpen(s,i){return i===0||s.complete.includes(i-1);}
 function finish(s,i){if(!s.complete.includes(i))s.complete.push(i);s.page='transition';s.feedback='';}
@@ -31,4 +33,4 @@ if(i===5){setupTraining(s);trainingAction(s,op,v,t);return;}
 if(i===6){setupReflection(s);reflectionAction(s,op,v,t);return;}}
 
 
-export function updateTokenLayout(s){if(s.token.board.length===tokens.length)return s;s.previousTokenLayout=s.token;const remaining=s.token.hints;s.token=deal();s.token.hints=remaining;for(let i=0;i<3-remaining;i++)s.token.revealed.push(s.token.prefilled[i]);if(s.complete.includes(0))s.evidence.tokens=[...tokens];return s;}
+export function updateTokenLayout(s){const desired=playableTokenWords.map(word=>tokens.indexOf(word));if(s.complete.includes(0)||s.token.board.length===tokens.length&&s.token.student.length===desired.length&&desired.every(id=>s.token.student.includes(id)))return s;const old=s.token;s.previousTokenLayout=old;const g=deal();g.hints=Math.max(0,Math.min(3,old.hints??3));for(const id of g.student){const slot=old.student.includes(id)?old.board.indexOf(id):-1;if(old.board.length===tokens.length&&slot>=0&&g.board[slot]===null)g.board[slot]=id;}const visible=(old.revealed||[]).filter(id=>g.prefilled.includes(id));for(const id of g.prefilled)if(visible.length<3-g.hints&&!visible.includes(id))visible.push(id);g.revealed=visible;s.token=g;return s;}
