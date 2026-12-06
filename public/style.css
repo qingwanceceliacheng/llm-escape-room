@@ -38,3 +38,11 @@ button[data-action="hint"]:before,button[data-code="hint"]:before,button[data-em
 
 .vault-connection .vector-drop-slot{background:#fffaf0;color:#435b51;border:2px dashed #b9ac87;min-height:75px;font-size:21px}.vault-connection .vector-drop-slot[draggable=true]{border-style:solid;cursor:grab}.vault-connection .vector-drop-slot.selected{outline:3px solid #2c786b;outline-offset:2px}.vault-connection.matched .vector-drop-slot{background:#eef5ef;border-color:#6a9b85}
 .coordinate-axis-selectors{display:flex;gap:18px;flex-wrap:wrap;background:#f8f4e7;border:1px solid #d5c8a8;border-radius:10px;padding:16px;margin:16px 0}.coordinate-axis-selectors label{flex:1;min-width:140px;margin:0}.coordinate-axis-selectors select{display:block;width:100%;min-height:48px;margin-top:8px;padding:10px;background:#fffefa;border:1px solid #a9bdae;border-radius:7px;font:inherit;color:#294d40}.coordinate-axis-selectors select:focus-visible{outline:3px solid #ad823b;outline-offset:3px}
+
+.task-prompt{padding:12px 16px;border-left:4px solid #287d70;background:#eef7f4;color:#193e37;font-weight:600}.selected-map-card{outline:3px solid #287d70;outline-offset:2px}.map-evidence-card button[aria-pressed="true"]{background:#d7eee7;border-color:#287d70}
+
+.room-completion{margin:18px 0 24px;padding:18px;background:#e9f5ee;border:2px solid #287d70;border-radius:14px}.room-completion .success{margin:0 0 12px}.continue-room{background:#21695e;color:white;font-size:1.12rem;font-weight:700;min-height:48px;padding:14px 22px}.remaining-work{padding:12px;border-left:4px solid #ad8528;background:#fff7e6}
+
+.room-introduction li{margin:8px 0}.practice-example>summary{cursor:pointer;font-weight:700;padding:12px}.start-activity{margin-top:18px;background:#21695e;color:#fff;font-weight:700;font-size:1.1rem;min-height:48px;padding:14px 24px}
+
+.room-introduction,.room-introduction h2,.room-introduction ul,.room-introduction li{text-align:left}.room-introduction ul{padding-left:1.5rem;list-style-position:outside}.room-introduction .llm-introduction{margin:16px 0 22px;line-height:1.65}
